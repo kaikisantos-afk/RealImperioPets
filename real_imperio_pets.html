@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real Império Pets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #1a4d2e;
+      --verde-claro: #2e7d4f;
+      --prata: #c0c0c0;
+      --prata-claro: #f0f0f0;
+      --preto: #0d0d0d;
+      --branco: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: var(--verde);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--prata);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo span { color: #ffd700; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--prata);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ffd700;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #ffd700; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--prata), transparent);
+      opacity: 0.3;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--preto);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(26,77,46,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-image {
+      flex: 0 0 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .dog-card {
+      width: 340px;
+      height: 400px;
+      background: linear-gradient(145deg, #1a4d2e 0%, #0d1f15 100%);
+      border-radius: 24px;
+      border: 2px solid rgba(192,192,192,0.3);
+      box-shadow: 0 0 60px rgba(26,77,46,0.4), 0 20px 60px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dog-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 150px; height: 150px;
+      background: rgba(255,215,0,0.06);
+      border-radius: 50%;
+    }
+
+    .dog-emoji {
+      font-size: 9rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .dog-badge {
+      margin-top: 1.2rem;
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #0d0d0d;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .crown {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 2rem;
+    }
+
+    .paw-corner {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      font-size: 1.4rem;
+      opacity: 0.4;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(26,77,46,0.4);
+      border: 1px solid rgba(192,192,192,0.2);
+      color: var(--prata);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--branco);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title .paw { color: #ffd700; }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--prata);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .hero-subtitle strong { color: var(--branco); }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-verde {
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde));
+      color: var(--branco);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(26,77,46,0.5);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-verde:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(26,77,46,0.7);
+    }
+
+    .btn-prata {
+      background: transparent;
+      color: var(--prata);
+      border: 2px solid var(--prata);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-prata:hover {
+      background: var(--prata);
+      color: var(--preto);
+      transform: translateY(-3px);
+    }
+
+    /* ===== SERVIÇOS ===== */
+    .servicos {
+      background: linear-gradient(180deg, #f5f5f5, #e8e8e8);
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .servicos .section-tag { color: var(--verde); }
+
+    .servicos .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--preto);
+      margin-bottom: 1rem;
+    }
+
+    .service-card {
+      background: var(--branco);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      border-left: 5px solid var(--verde);
+      margin-top: 2rem;
+    }
+
+    .service-icon-box {
+      flex: 0 0 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      box-shadow: 0 8px 24px rgba(26,77,46,0.3);
+    }
+
+    .service-body h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--preto);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-body p {
+      color: #555;
+      line-height: 1.8;
+      font-size: 0.97rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ===== PRODUTOS ===== */
+    .produtos {
+      background: var(--verde);
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .produtos::before {
+      content: '🐾';
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.04;
+      right: -2rem;
+      top: -2rem;
+      pointer-events: none;
+    }
+
+    .produtos .section-tag { color: #ffd700; }
+
+    .produtos .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--branco);
+      margin-bottom: 1rem;
+    }
+
+    .produtos-layout {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .produtos-text { flex: 1; }
+
+    .produtos-text p {
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      font-size: 0.97rem;
+      margin-bottom: 2rem;
+    }
+
+    .produtos-grid {
+      flex: 0 0 300px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .prod-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--branco);
+      backdrop-filter: blur(4px);
+    }
+
+    .prod-chip span { display: block; font-size: 1.8rem; margin-bottom: 0.3rem; }
+
+    .btn-preto {
+      background: var(--preto);
+      color: var(--prata);
+      border: 2px solid rgba(192,192,192,0.3);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-preto:hover {
+      background: rgba(192,192,192,0.1);
+      transform: translateY(-3px);
+    }
+
+    /* ===== NOSSA HISTÓRIA ===== */
+    .historia {
+      background: linear-gradient(180deg, #e8e8e8, #d8d8d8);
+      padding: 6rem 2rem;
+    }
+
+    .historia .section-tag { color: var(--verde); }
+
+    .historia .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--preto);
+      margin-bottom: 0.5rem;
+    }
+
+    .historia-layout {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .team-card {
+      flex: 0 0 380px;
+      background: var(--branco);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.12);
+      text-align: center;
+      position: relative;
+    }
+
+    .team-emojis {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .team-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 0.8rem;
+    }
+
+    .team-names {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--preto);
+      line-height: 1.8;
+    }
+
+    .team-location {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .mascot-badge {
+      position: absolute;
+      top: -16px;
+      right: 20px;
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #0d0d0d;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .historia-text h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 1rem;
+    }
+
+    .historia-text p {
+      color: #444;
+      line-height: 1.9;
+      font-size: 0.97rem;
+    }
+
+    .highlight-box {
+      background: var(--verde);
+      border-radius: 16px;
+      padding: 1.2rem 1.6rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .highlight-box .dog { font-size: 2.5rem; }
+
+    .highlight-box p {
+      color: rgba(255,255,255,0.9) !important;
+      font-size: 0.88rem !important;
+      margin: 0;
+    }
+
+    .highlight-box strong { color: #ffd700 !important; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--preto);
+      padding: 4rem 2rem 2rem;
+      border-top: 2px solid rgba(192,192,192,0.1);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .footer-brand p {
+      color: var(--prata);
+      font-size: 0.88rem;
+      max-width: 260px;
+      line-height: 1.7;
+    }
+
+    .footer-info h4 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.1rem;
+      color: var(--verde-claro);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-info p {
+      color: var(--prata);
+      font-size: 0.88rem;
+      line-height: 2;
+    }
+
+    .footer-info a {
+      color: var(--prata);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-info a:hover { color: #ffd700; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(192,192,192,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      color: rgba(192,192,192,0.5);
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom span { color: var(--verde-claro); }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; text-align: center; gap: 2.5rem; }
+      .hero-image { flex: unset; }
+      .hero-btns { justify-content: center; }
+      .hero-title { font-size: 2.8rem; }
+      .service-card { flex-direction: column; text-align: center; }
+      .produtos-layout { flex-direction: column; }
+      .produtos-grid { flex: unset; width: 100%; }
+      .historia-layout { flex-direction: column; }
+      .team-card { flex: unset; width: 100%; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">🐾 REAL IMPÉRIO <span>PETS</span></a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#servicos">Banho e Tosa</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#historia">Nossa História</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+  <div class="nav-divider"></div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+
+    <div class="hero-image">
+      <div class="dog-card">
+        <div class="crown">👑</div>
+        <div class="dog-emoji">🐕</div>
+        <div class="dog-badge">🎩 Real — O Presidente</div>
+        <div class="paw-corner">🐾</div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-tag">🐾 Pet Shop Premium • Cotia / SP</div>
+      <h1 class="hero-title">AQUI O CHEFE<br>LATE! <span class="paw">🐾</span></h1>
+      <p class="hero-subtitle">
+        Bem-vindo ao <strong>Real Império Pets</strong>. Um pet shop focado no bem-estar, com
+        <strong>qualidade super premium</strong>, onde lideramos pelo carinho e cada pet faz parte da família.
+      </p>
+      <div class="hero-btns">
+        <a href="#servicos" class="btn-verde">🚿 Agendar Banho e Tosa</a>
+        <a href="#produtos" class="btn-prata">🛍️ Ver Produtos</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section class="servicos" id="servicos">
+  <div class="section-inner">
+    <div class="section-tag">✨ Nossos Serviços</div>
+    <h2 class="section-title">Cuidado com quem você ama 💚</h2>
+
+    <div class="service-card">
+      <div class="service-icon-box">🚿</div>
+      <div class="service-body">
+        <h3>Banho e Tosa</h3>
+        <p>
+          Garanta o bem-estar e a beleza do seu pet com um serviço completo de Banho e Tosa! A experiência oferece um verdadeiro
+          <strong>dia de spa</strong>, incluindo banho com produtos de alta qualidade, secagem cuidadosa, tosa (estética ou higiênica),
+          corte de unhas e limpeza de ouvidos. Tudo é realizado com muito carinho e segurança por <strong>profissionais especialistas</strong>,
+          garantindo que o seu melhor amigo volte para casa limpo, cheiroso e feliz.
+        </p>
+        <a href="#contato" class="btn-verde">🌿 Conhecer o Spa Pet</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PRODUTOS ===== -->
+<section class="produtos" id="produtos">
+  <div class="section-inner">
+    <div class="section-tag">🛍️ Nossa Loja</div>
+    <h2 class="section-title">Venda de Produtos para Pets</h2>
+
+    <div class="produtos-layout">
+      <div class="produtos-text">
+        <p>
+          A seção de Venda de Produtos para Pets oferece tudo o que é necessário para o bem-estar animal. O espaço conta com uma
+          seleção completa de itens de alta qualidade, incluindo <strong>rações premium</strong>, petiscos, brinquedos interativos,
+          camas e acessórios variados. Existe também uma linha dedicada à <strong>saúde e higiene</strong>, com medicamentos e itens
+          essenciais para o cotidiano. É a solução ideal para garantir nutrição, diversão e saúde com total praticidade em um só lugar.
+        </p>
+        <a href="#" class="btn-preto">🛒 Acessar Loja Virtual</a>
+      </div>
+
+      <div class="produtos-grid">
+        <div class="prod-chip"><span>🥩</span>Rações Premium</div>
+        <div class="prod-chip"><span>🎾</span>Brinquedos</div>
+        <div class="prod-chip"><span>🛏️</span>Camas & Casinhas</div>
+        <div class="prod-chip"><span>💊</span>Saúde & Higiene</div>
+        <div class="prod-chip"><span>🎀</span>Acessórios</div>
+        <div class="prod-chip"><span>🍖</span>Petiscos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOSSA HISTÓRIA ===== -->
+<section class="historia" id="historia">
+  <div class="section-inner">
+    <div class="section-tag">👑 Nossa Trajetória</div>
+    <h2 class="section-title">Conheça o nosso Império! 👑</h2>
+
+    <div class="historia-layout">
+
+      <div class="team-card">
+        <div class="mascot-badge">⭐ Equipe Fundadora</div>
+        <div class="team-emojis">👨‍💼👨‍💼👨‍💼👩‍💼👨‍💼</div>
+        <div class="team-label">Os 5 Fundadores</div>
+        <div class="team-names">
+          Guilherme • Kaiki<br>
+          Eduardo • Geovanna<br>
+          Oseias
+        </div>
+        <div class="team-location">📍 Rua Alegre — Cotia / SP</div>
+      </div>
+
+      <div class="historia-text">
+        <h3>Uma história de amor, superação e muita alegria! 🐾</h3>
+        <p>
+          Nascemos do sonho de <strong>cinco amigos</strong> unidos pelo amor aos animais e pelo desejo de fazer a diferença.
+          Já passamos por muitas coisas juntos, incluindo a <strong>reconstrução da nossa loja após uma enchente</strong>.
+          Mas nada nos parou! Seguimos em frente com ainda mais força e determinação para oferecer o melhor para os nossos clientes e seus pets.
+        </p>
+
+        <div class="highlight-box">
+          <div class="dog">🐕</div>
+          <p>
+            E para guiar esse império, contamos com o nosso Mascote e Presidente: <strong>Real</strong>, um cãozinho caramelo resgatado
+            que nos lembra todos os dias que a verdadeira liderança é feita com carinho e alegria. 👑
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contato">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#" class="logo">🐾 REAL IMPÉRIO <span>PETS</span></a>
+        <p>Inovação, Qualidade Super Premium e Preço Acessível. Feito com 💚 para você e seu pet.</p>
+      </div>
+
+      <div class="footer-info">
+        <h4>📍 Nossa Loja Física</h4>
+        <p>Rua Alegre, 123 — Cotia / SP</p>
+      </div>
+
+      <div class="footer-info">
+        <h4>🌐 Online</h4>
+        <p>
+          <a href="#">realimperiopets.com.br</a><br>
+          <a href="#">📱 @realimperio_</a>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 <span>Real Império Pets</span> — Todos os direitos reservados. Feito com 🐾 e muito carinho.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
